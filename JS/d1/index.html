@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1 {
+            background-color: teal;
+            color: white;
+        }
+    </style>
+
+    <script src="external.js"></script>
+
+</head>
+
+
+<body>
+
+    <h1 id="name">Front End Technologies</h1>
+
+    <h2 id="box"
+        style="color: red;height: 100px; width: 100px; background-color: yellow; border-radius: 10px;box-shadow: 3px 3px 5px black;">
+        Second header </h2>
+
+    <button onclick="changeText()">Update header</button>
+
+    <button onclick="revert()"> revert changes </button>
+
+    <button onclick="alert('alret has been thrown')"> thorw alert</button>
+
+    <button onclick="document.getElementById('box').style.display='none'">Hide box</button>
+
+
+    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsum quis saepe enim tempora, ducimus nihil qui atque eos assumenda cum quasi cupiditate accusamus fuga dignissimos vero, sint quibusdam? Quas, adipisci.</p>
+
+    <div>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro, fugit!
+    </div>
+
+    <section>Lorem ipsum dolor sit amet.</section> <br><br>
+
+    
+    User Name:
+    <input type="text" id="user"> <br><br>
+
+    <button onclick="validate()">Save</button>
+
+
+</body>
+
+</html>
