@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            padding: 400px;
+        }
+
+        div {
+            padding-left: 60px;
+        }
+
+        img{
+            height: 150px;
+            width: 250px;
+        }
+    </style>
+    <script>
+
+        var angular = () => {
+
+            let content = document.getElementById('img1');
+            content.src = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRm1o0sRw6OKHdYwqrGmOWfBXWiA3I0nCKLdg&s';
+
+        };
+
+
+        var react = () => {
+            const content = document.getElementById('img1');
+            content.src = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa7ECW4xHgJyeIQexegqGhxgHGknkobmD0xA&s" alt="Image information';
+        }
+
+        
+
+    </script>
+</head>
+
+<body>
+
+
+    <h1>Change image</h1>
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa7ECW4xHgJyeIQexegqGhxgHGknkobmD0xA&s"
+        alt="Image information" id="img1"> <br><br>
+
+    <div>
+        <button onclick="angular()">Angular</button>
+        <button onclick="react()"   on>React</button>
+    </div>
+
+
+
+</body>
+
+</html>

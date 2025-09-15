@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            text-align: center;
+            padding-top: 80px;
+        }
+    </style>
+
+    <SCript>
+
+        var create = () => {
+
+            // var body = document.getElementById('body');
+
+            var body = document.getElementById('newdiv');
+
+            var element = document.createElement('h1');
+            element.innerHTML = 'NEW ELEMENT CREATED';
+            element.style.color = 'red';
+
+            // body.appendChild(element);
+
+
+            body.after(element);
+
+        }
+
+        var remove = () => {
+
+            let element = document.getElementById('one').style.display = 'none';
+
+            //element.remove();
+
+        }
+    </SCript>
+</head>
+
+<body id="body">
+
+    <h1 id="one">Create new HTML elements </h1><br>
+    <button onclick="remove()">remove the header</button><br><br>
+
+    <button onclick="create()">create</button>
+
+    <hr>
+
+    <div id="div">
+
+        <div id="newdiv">
+
+        </div>
+
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Est nulla fugiat sit neque culpa quia mollitia
+            quos, facilis adipisci porro?</p>
+    </div>
+
+    <hr>
+
+    <div>page ended here</div>
+
+</body>
+
+</html>

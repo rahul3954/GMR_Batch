@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            background-color: antiquewhite;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: teal;
+            color: white;
+        }
+
+        h2 {
+            border: 1px solid black;
+            border-radius: 20px;
+            background: linear-gradient(to right, rgb(79, 255, 223), rgb(10, 10, 96));
+            color: white;
+        }
+    </style>
+
+    <script>
+
+        function change() {
+
+            var res = document.getElementById('head');
+
+            res.innerHTML = 'NEW HEADER';
+        }
+
+        function validate() {
+
+            var age = document.getElementById('input').value;
+
+            var message = document.getElementById('head2');  //h2 tag
+
+            if (age > 0 && age <= 10) {
+                return message.innerHTML = "under age-10 is not eligible";
+            } else if (age >= 11 && age <= 25) {
+                return message.textContent = "ELIGIBLE ";
+            } else if (age == '') {
+                alert('please enter the age')
+            } else {
+                return message.innerText = "AGE IN NOT VALID";
+            }
+
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <h1 id="head">WELCOMT TO THE DOM</h1>
+
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi atque, rerum aliquid est molestias vero quibusdam,
+        ab, ipsam eaque reiciendis magni temporibus at. Possimus obcaecati, et omnis facilis sed exercitationem!</p>
+
+    <button onclick="change()"> change titile </button>
+    <hr>
+    <br><br>
+
+    <label for="input">Student Age</label>
+
+    <input type="text" id="input" placeholder="Please Entert the age"> <br><br>
+
+    <button onclick="validate()">Validate</button>
+
+    <br><br>
+
+
+    <h2 id="head2">Validation result</h2>
+
+
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eligendi, impedit.</p>
+
+
+
+
+
+
+</body>
+
+</html>
