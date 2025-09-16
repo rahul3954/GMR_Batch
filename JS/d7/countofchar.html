@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Count of every charater in text area</h1>
+
+    <textarea id="text" placeholder="Type your message here" rows="6" cols="60"></textarea>
+
+    <h5>Charaters count : <span id="count">0</span> </h5>
+
+    <script>
+
+        var element = document.getElementById('text');
+
+        var fun = () => {
+            var value = document.getElementById('count');
+            value.innerText = element.value.length;
+        }
+
+        //adding the event listner
+        element.addEventListener('input', fun);
+
+
+        //removing the even listner 
+        element.removeEventListener('input', fun);
+
+
+
+    </script>
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

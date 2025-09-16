@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+
+        function create() {
+            var newbtn = document.createElement('button');
+            newbtn.innerText = 'remove button';
+
+            function change() {
+                this.remove();
+            }
+
+            newbtn.onclick = change;
+
+            var body = document.getElementById('bdy');
+            body.append(newbtn);
+        }
+
+
+
+
+    </script>
+
+
+</head>
+
+<body id="bdy">
+
+    <button onclick="create()"> create new button</button>
+
+    <h1 id="head1"> NEW HEADER </h1>
+
+    <script>
+        var head = document.getElementById('head1');
+// Mouse up and mouse down
+        head.onmousedown = () => {
+            head.innerText = 'MOUSE DOWN ';
+            head.style.color = 'red '
+        }
+
+        head.onmouseup = () => {
+            head.innerText = 'MOUSE UP ';
+            head.style.color = 'black';
+        }
+
+    </script>
+
+
+
+</body>
+
+</html>

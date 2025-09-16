@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body id="body">
+
+
+
+    
+    <div>
+
+        <button>Create new Header</button>
+
+    </div>
+
+    <hr>
+
+    <h1>Event listners</h1>
+    <button id="butn">Create button usign even listner</button>
+
+
+
+
+
+
+
+    <script>
+
+        var create = document.getElementById('butn');
+
+        create.addEventListener("mouseover", createbtn);
+
+        var createbtn =  ()=>  {
+
+            var btn = document.createElement('button');
+            btn.textContent = 'button created';
+
+            var body = document.getElementById('body');
+            body.appendChild(btn);
+
+        }
+
+    </script>
+
+
+    <hr>
+
+
+</body>
+
+</html>

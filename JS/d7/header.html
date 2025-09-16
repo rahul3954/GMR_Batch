@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body id="body">
+
+    <h3 id="head">create new header when mouseover me</h3>
+
+    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Numquam, repellat magnam veniam quisquam obcaecati
+        placeat velit accusamus ea. Soluta quo omnis maiores sapiente voluptatum voluptate autem reprehenderit
+        voluptatibus vitae ducimus!</p>
+
+    <script>
+
+        console.log('script runnig started');
+
+
+        var header = document.getElementById('head');
+
+        header.removeEventListener(element);
+
+        var fn = () => {
+            var element = document.createElement('h3');
+            element.innerHTML = 'New header created';
+            element.style.color = 'red';
+
+            var parent = document.getElementById('body');
+            parent.appendChild(element);
+        }
+
+        header.addEventListener('mouseover', fn);
+
+
+
+
+        console.log('script runnig ended');
+
+    </script>
+
+
+</body>
+
+</html>

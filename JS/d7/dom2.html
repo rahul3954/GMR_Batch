@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+
+        function create() {
+            var newbton = document.createElement('button');   //child
+            newbton.innerHTML = 'remove Button';
+
+
+            newbton.onclick = function (){
+                 this.remove();
+            }
+
+
+            // function to remove the button
+            // function remove() {
+            //     newbton.remove();
+            // }
+
+            // newbton.addEventListener('click', remove)
+
+            // console.log("button created");
+
+            var bdy = document.getElementById('bd');    // parent
+            bdy.appendChild(newbton);
+
+
+        }
+
+
+    </script>
+</head>
+
+<body id="bd">
+
+
+    <h1>Create dynamic elements/Tags</h1>
+
+    <button onclick="create()">create button</button>
+
+    <!-- create button alongwith name -->
+
+
+</body>
+
+</html>
