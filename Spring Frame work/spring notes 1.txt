@@ -143,7 +143,8 @@ spring frame work modules:
 -> spring cloud
 -> spring data jpa
 -> spring batch
--> spring securiry,....
+-> spring security,....
+-> spring AI
 
 
 architectural design pattern
@@ -697,6 +698,7 @@ interface -> trasport()
 Implemented classes	-> Air trasport()
 			-> Water trasport()
 			-> Road trasport()
+
 
 
 
