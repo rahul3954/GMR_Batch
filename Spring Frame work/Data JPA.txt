@@ -1,0 +1,1068 @@
+
+
+
+
+-> CONTROLLER LAYER
+
+-> Service layer  [ interface ,  implemented classes]
+
+-> Repository layer , [java app <---> Data base]
+	
+	-> and how to map the data tables with the java classes
+
+
+
+	DATA JPA [JAVA PERSISTANCE API]
+
+Discussed Annotations so far
+----------------------------
+@Configuration
+@Bean
+@Component
+@ComponentScan
+@Autowired
+@Qualify
+@Primary
+@Scope
+@Controller
+@RestController
+@Service
+@Repository
+@EnableWebMVC
+@RequestMapping
+@GetMapping[also ,... Post, Put, Delete]
+
+@SpringBootApplication
+	-> @SpringBootConfiguration 
+	-> @ComponentScan
+	-> @EnableAutoConfiguration
+
+@RequestParam
+@PathVariable
+
+@Entity
+@Table
+@Id
+@GeneratedValue
+@column
+
+@Data [lombok -> to avoid manual getters and setters]
+
+,,,.................
+
+
+====================
+SPRING DATA JPA 
+====================
+
+1) Purpose of Spring Data JPA:
+-------------------------------
+-> Spring Data JPA simplifies the development of persistence logic (database communication).
+
+2) Persistence Logic:
+----------------------
+-> The persistence logic is the part of the application responsible for communicating with the database 
+(e.g., executing SQL queries to insert/create, update, delete, or  retrieve data).
+
+3) Previous Persistence Approaches:
+-------------------------------------
+-> Before Spring Data JPA, developers had to write common code for each DAO (Data Access Object) class, such as using 	JDBC, 
+			Spring JDBC, 
+			Hibernate, or 
+			Spring ORM to handle CRUD / CURD  operations. 
+
+
+-> This required repetitive boilerplate code across the application.
+
+4) Advantages of Spring Data JPA:
+---------------------------------
+-> With Spring Data JPA, you don’t need to write CRUD logic manually.
+-> It Provides pre-defined interfaces (like CrudRepository and JpaRepository) that come with essential methods for interacting with the database.
+
+5) Key Interfaces in Spring Data JPA:
+-------------------------------------
+1) CrudRepository: 
+
+	-> Provides basic methods for CRUD operations (Create, Read, Update, Delete).
+
+2) JpaRepository: 
+
+	-> Extends CrudRepository, adding support for pagination, sorting, and Query By Example (QBE), making it more powerful than CrudRepository.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Hibernate VS Data JPA : 
+======================
+
+CRUD Operations:
+----------------
+
+Hibernate: 
+---------
+
+-> It is a ORM frame work to develop persistance layer of the application
+
+-> You need to implement your own methods to perform CRUD operations 
+
+
+    Ex-> (like save(), update(), delete(), etc.). 
+
+-> This requires you to write custom logic for each operation.
+
+
+
+Spring Data JPA: 
+----------------
+
+-> Provides predefined methods for CRUD operations, 
+
+-> so you don’t need to manually implement them. 
+
+-> The framework takes care of most of the CRUD logics automatically.
+
+
+--------------------------------------------------------------------------------------------------
+
+Boilerplate Code:
+-----------------
+Hibernate: 
+
+-> Requires you to write repetitive boilerplate code in multiple classes, especially for CRUD functionality.
+
+Spring Data JPA: 
+
+-> Significantly reduces or eliminates the need for repetitive code, thanks to JPA repositories that come with built-in CRUD methods.
+
+-----------------------------------------------------------------------------------------
+
+
+Entity Class in Java ??
+=====================
+
+	  (representing data base table using java class)
+
+-> An Entity is java class in Java represents a table in the database.
+
+-> These classes are typically used in Java Persistence API (JPA) to manage the interaction   between Java objects and a relational database tables.
+
+-> Each entity class should correspond to only one database table.
+
+-> Each instance/object of the class corresponds to a row in the table.
+
+
+Rough 
+-------
+
+db -> multiple tables
+
+1 tabel <-map-- 1 entity
+2 table <-map-- 2 entity
+
+
+
+DB TABLE					JAVA CLASS TABLE
+==========					================
+
+-----------------            name = ("")                 -----------------------
+Student_details  |	 <==========>        | StudentDetailsEntity  |
+-----------------			      -----------------------
+
+	
+std_id;	  PK	[uniq , not null]               private Integer id;   @id
+std_name;					private String name;
+std_age;					private Integer age;
+std_gender;					private String gender;
+std_course;					private String course;
+std_contact;					private long contact;
+std_joinedDate;					private Date joinedDate;
+	
+
+
+Key Annotations for Entity Classes
+-----------------------------------
+
+1) @Entity:
+----------
+-> Marks the class as an entity class, meaning it is mapped to a table in the database.
+-> This is a mandatory annotation for every entity class.
+
+2) @Table:
+----------
+-> Maps the entity class to a specific table in the database.
+-> @Table(name="table_name")
+
+Note: 
+-> This annotation is optional if the class name is the same as the table name. 
+-> If you omit it, the class name will be used as the table name by default.
+
+3) @Id:
+------
+-> Specifies the primary key for the entity, mapping it to the primary column in the database table.
+-> This is a mandatory annotation. Every entity must have an @Id field that corresponds to the table's primary key.
+
+4) @Column:
+-----------
+->  Maps a class field to a specific column in the database table.
+-> @Column(name="column_name")
+
+Note: This annotation is optional if the variable name matches the column name. If you omit it, the field name will be used as the column name by default.
+
+5) @GeneratedValue (Optional but commonly used):
+------------------------------------------------
+-> Defines the strategy for generating primary key values (e.g., auto-increment).
+-> @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+Note: This is often used with the @Id annotation when you want the database to auto-generate the primary key.
+
+
+Example Code: 
+===============
+
+@Entity
+@Table(name = "BOOKS")
+public class Book {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "BOOK_ID")
+    private Integer bookId;
+
+    @Column(name = "TITLE")
+    private String title;
+
+    @Column(name = "AUTHOR")
+    private String author;
+
+    @Column(name = "PUBLISHED_YEAR")
+    private Integer publishedYear;
+
+    @Column(name = "PRICE")
+    private Double price;
+
+    // Getters and Setters for all fields or variables 
+    public Integer getBookId() {
+        return bookId;
+    }
+
+    public void setBookId(Integer bookId) {
+        this.bookId = bookId;
+    } ,.................................
+
+   }.
+
+
+Why use GenerationType.IDENTITY?
+===================================
+-> Automatic ID Generation: 
+
+     This is the simplest approach for auto-generating primary key values without manually managing IDs.
+
+->  By using GenerationType.IDENTITY, you delegate the responsibility of generating unique IDs to the database.
+
+
+Other Key Generation Strategies in JPA:
+--------------------------------------
+
+1) GenerationType.SEQUENCE:    
+
+-> Relies on a database sequence (used by databases like PostgreSQL and Oracle).
+
+2) GenerationType.AUTO:         
+
+-> JPA will choose the appropriate strategy based on the database you're using.
+-> In most cases, it will fall back to GenerationType.IDENTITY for MySQL GenerationType.SEQUENCE for databases like PostgreSQL and Oracle.
+
+=========================================================================
+
+
+
+Repository Interfaces:
+======================
+
+-> In Spring Data JPA, Repository interfaces provide great way to perform CRUD (Create, Read, Update, Delete) operations on your database tables without having to write SQL queries explicitly.
+
+-> For every data base table we will create one Repository interface by either JPA or CRUD repository 
+
+Example Syntax: 
+---------------
+
+public interface StudentRepository extends CrudRepository<StudentEntity, Std_Id>{		//  for CRUD repository 
+  
+}
+
+
+public interface StudentRepository extends JpaRepository<StudentEntity, ID>{			// for JPA repository
+}
+
+Points to discuss from above repository interface :
+--------------------------------------------------
+-> StudentRepository :
+----------------------
+	This is the interface that will allow you to perform CRUD operations on the Student entity.
+
+-> CrudRepository<Player, Id>
+
+	The CrudRepository interface is a part of Spring Data JPA that provides generic CRUD operations.
+	
+   	The first type parameter is the entity class (StudentEntity), 
+	and the second parameter is the type of the primary key (Serializable in this case).
+	
+-> Automatic Implementation: 
+
+	When the StudentRepository interface extends CrudRepository, Spring Data JPA automatically provides the implementation of CRUD operations    at runtime.
+   
+	-> This means that you don't have to manually implement methods like 
+	save(), 
+	findAll(), 
+	findById(), etc...
+
+
+
+LOMBOK
+=======
+
+-> Download and run the lombok.jar file and specify the path of "SpringToolSuite4c.exe" by selecting this file and click > Quicl installer.
+
+-> it add lombok.jar file inside of sts ide location
+
+-> restart the STS ide and re build or update the project
+
+
+
+
+
+CRUD repository methodes: 
+=========================
+
+save(S entity) – Insert or update a single entity (upsert).
+saveAll(Iterable<S> entities) – Insert or update multiple entities (upsert).
+findById(ID id) – Retrieve a single entity by its primary key.
+findAllById(Iterable<ID> ids) – Retrieve multiple entities by their primary keys.
+findAll() – Retrieve all entities from the table.
+count() – Get the total number of records in the table.
+existsById(ID id) – Check if an entity exists by its primary key.
+deleteById(ID id) – Delete a single entity by its primary key.
+deleteAllById(Iterable<ID> ids) – Delete multiple entities by their primary keys.
+delete(T entity) – Delete a single entity using the entity object.
+deleteAll(Iterable<? extends T> entities) – Delete multiple entities using a collection of entity objects.
+deleteAll() – Delete all entities from the table.
+
+
+findById , findAllById , deleteById, deleteAllById , existById
+
+ these 5 methods always retrieves the data based on the Primary key
+
+
+-> Means it is allowing me to find the data ONLY with the help of PRIMARY KEYS
+
+-> what if i want to fetch data based on NON - Primary key Columns ???????? from the table  ? 
+
+
+
+
+
+JPA Repository Methods : 
+=========================
+
+save(S entity) – Insert or update a single entity (upsert).
+saveAll(Iterable<S> entities) – Insert or update multiple entities (upsert).
+findById(ID id) – Retrieve a single entity by its primary key.
+findAllById(Iterable<ID> ids) – Retrieve multiple entities by their primary keys.
+findAll() – Retrieve all entities from the table.
+count() – Get the total number of records in the table.
+existsById(ID id) – Check if an entity exists by its primary key.
+deleteById(ID id) – Delete a single entity by its primary key.
+deleteAllById(Iterable<ID> ids) – Delete multiple entities by their primary keys.
+delete(T entity) – Delete a single entity using the entity object.
+deleteAll(Iterable<? extends T> entities) – Delete multiple entities using a collection of entity objects.
+deleteAll() – Delete all entities from the table.
+
+
+
+flush() – Flushes the changes to the database. Forces synchronization with the database.
+saveAndFlush(S entity) – Saves and flushes the entity to the database.
+
+deleteInBatch(Iterable<T> entities) – Deletes a batch of entities at once without loading them into memory.
+deleteAllInBatch() – Deletes all entities in the table in a single batch without loading them into memory.
+getOne(ID id) – Returns a reference to the entity with the given primary key, but does not load it until you access the properties. This is different from findById() which fetches the entity immediately.
+findAll(Sort sort) – Retrieve all entities from the table with sorting.
+findAll(Pageable pageable) – Retrieve all entities in a paginated manner (for large data sets).
+findAll(Specification<T> spec) – Retrieve all entities that match the given specification.
+findAll(Specification<T> spec, Sort sort) – Retrieve all entities that match the given specification, with sorting.
+findAll(Pageable pageable, Sort sort) – Retrieve all entities in a paginated and sorted manner.
+
+
+-> Custom Queries: 
+-------------------
+
+You can define custom query methods in the repository by following naming conventions (e.g., findByPlayerName(), findByAgeGreaterThan()).
+
+exmple code :
+
+	public interface PlayerRepository extends CrudRepository<Player, Integer> {
+    
+	// Custom query methods
+    	List<Player> findByPlayerName(String playerName);
+    	List<Player> findByPlayerAgeGreaterThan(Integer age);
+
+        }
+
+-> Here, findByPlayerName and findByPlayerAgeGreaterThan are custom methods that can be used to fetch data based on specific conditions, without the need for SQL    queries.
+
+-----------------------------------------------------------------------------------------------
+
+
+Datasource Properties :
+=======================
+-> Datasource properties define the connection configuration between your application and the database.
+-> These properties specify the database --
+
+		- URL, 
+		- username, 
+		- password,    
+	    	- driver 	
+
+-> In Spring Boot, we configure these properties either in application.properties or application.yml files.
+
+for Application.properties file : 
+---------------------------------
+
+spring.datasource.url=jdbc:mysql://localhost:3306/mydatabase
+spring.datasource.username=myuser
+spring.datasource.password=secret
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql: true
+
+
+for Application.Yml file :
+-------------------------------
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/databasename
+    username: username of db
+    password: userpassword??
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+	
+====================================================================================================================================================================
+
+ORM (Object-Relational Mapping) Properties :
+================================================
+
+-> Hibernate, which is the default JPA implementation in Spring Boot, provides several ORM-specific properties to help manage database interactions more efficiently.
+
+Key Properties for ORM in Spring Boot:
+
+1) Auto DDL (Dynamic Table Creation): 
+------------------------------------
+
+-> Hibernate can automatically generate the database schema (tables, columns, etc.) based on your entity classes using the hibernate.hbm2ddl.auto property.
+
+
+Property : 
+=========
+
+	spring.jpa.hibernate.ddl-auto=update
+
+from the above :
+---------------
+update-> Hibernate will automatically update the database schema based on your entity classes. It will add new tables or columns without deleting existing data.
+
+Other options:
+--------------
+create-> Drop the existing schema and create a new one (use with caution in production).
+create-drop-> Same as create, but it also drops the schema when the session ends.
+validate-> Validate the schema against the entities but make no changes to the database.
+none-> Disable automatic schema management.
+
+
+2) Show SQL Queries: 
+---------------------
+-> Hibernate can print the SQL queries being executed to the console. This is useful for debugging and understanding how the JPA operations are being translated into    SQL.
+
+Property:
+---------
+	spring.jpa.show-sql=true
+
+-> You can also format the SQL output for better readability :  spring.jpa.properties.hibernate.format_sql=true
+
+
+3) SQL Dialect:
+---------------
+-> You can also specify the SQL dialect for your database to ensure that Hibernate uses the correct SQL syntax.
+
+Example for MySQL:
+--------------
+	spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
+
+
+=====================================================================================
+
+sterio type annotations
+---------------------------
+
+make java classes as spring bean classes and identfied by spring IOC container
+
+
+Component  -> just make classs as bean
+
+controller    	 -> make classs as bean + CONTROLLER LAYER
+restcontroller   -> make classs as bean + CONTROLLER LAYER
+service		 -> make classs as bean + SERVICE LAYER
+repository	 -> make classs as bean + REPOSITORY LAYER
+
+
+
+
+-----------------------------------------------------------------------------
+
+Entity -> just for data base table mapping
+
+	-> every instance or object is reffered to be a one record of table
+
+	-> we need to create obejects for this extra classes 
+
+
+
+--------------------------------------------------------------------------------------
+
+
+Created Repository Interface :
+-----------------------------
+
+@Repository
+public interface StudentRepository extends CrudRepository<StudentDetailsEntity, Integer>{
+	
+	//bydefault all predefined method are availble here
+}
+
+
+Created Student ENTITY class:
+---------------------------------
+
+package com.example.demo.entities;
+
+import java.util.Date;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "Student_details")    // optional to give the name of the table
+public class StudentDetailsEntity {
+
+	@Id
+	@Column(name = "std_id")
+	@GeneratedValue(strategy = GenerationType.IDENTITY) 
+	private Integer id;
+	
+	@Column(name = "std_name")
+	private String name;
+	
+	@Column(name = "std_age")
+	private Integer age;
+	
+	@Column(name = "std_gender")
+	private String gender;
+	
+	@Column(name = "std_course")
+	private String course;
+	
+	@Column(name = "std_contact")
+	private long contact;
+	
+	@Column(name = "std_joinedDate")
+	private Date joinedDate;
+		
+}
+
+And ADD the DATA SOURCE properties in application.properties
+
+-> 
+@SpringBootApplication
+public class SpringBootProject2Application {
+
+	public static void main(String[] args) {
+
+ConfigurableApplicationContext run = SpringApplication.run(SpringBootProject2Application.class, args);
+
+		StudentRepository bean = run.getBean(StudentRepository.class);
+		
+		// setting the data to the entity 
+		StudentDetailsEntity s = new StudentDetailsEntity();
+			s.setName("radhika");
+			s.setAge(24);
+			s.setContact(91187989);
+			s.setGender("female");
+			s.setCourse("ece");
+			s.setJoinedDate(new Date());
+			
+			bean.save(s);
+				
+	}
+
+}
+
+
+Database Operations in Data JPA
+================================
+
+We can perform DB operations in Data JPA in 3 main ways:
+
+1) Predefined Methods
+2) Find By Methods
+3) Custom Queries (using @Query)
+
+1) Predefined Methods
+=====================
+
+-> Some predefined methods will work based on the PRIMARY KEY'S only.
+
+ 
+
+2) Find By Methods:  [we need to create method manually for non primary key columns ]
+===================
+
+-> Find By methods are used to create queries based on the method name. 
+
+-> JPA dynamically generates the SQL query at runtime.
+
+Syntax: findBy<entityClassVariableName>(parameters...)
+
+Important: You define these methods in the Repository interface (abstract methods).
+---------
+
+
+Examples:
+---------
+Retrieve users by country name:			findByCountry(String countryName);
+
+Retrieve users by age:				findByAge(Integer age);
+
+Retrieve users with age greater than or equal to a given value:		findByAgeGreaterThanEqual(Integer age);
+
+Retrieve users where country is in a list:		findByCountryIn(List<String> countries);
+
+Retrieve users by both country and age:		findByCountryAndAge(String countryName, Integer age);
+
+Retrieve users by country, age, and gender:	findByCountryAndAgeAndGender(String countryName, Integer age, String gender);
+
+
+3) Custom Queries (@Query):
+=============================
+We can write custom queries using @Query annotation. There are two types of queries:
+
+1) HQL Queries (Hibernate Query Language)
+2) Native SQL Queries
+
+
+Native SQL vs HQL
+=================
+
+Native SQL:
+------------
+
+DB dependent (depends on database type).
+Uses table name and column names directly in the query.
+Executes directly in the database.
+Performance: Fast, as it directly interacts with the database.
+
+HQL:
+--------
+DB independent (works with any database).
+Uses entity class names and entity class variable names in the query.
+Converted to SQL before execution by Hibernate.
+Performance: Slightly slower, due to conversion overhead.
+
+
+Examples:
+----------
+
+Retrieve all records:
+--------------------
+
+SQL -> SELECT * FROM USER_MASTER;
+HQL-> From User;
+
+
+Retrieve users from 'India':
+---------------------------
+
+SQL  ->  SELECT * FROM USER_MASTER WHERE USER_COUNTRY = 'India';
+HQL  -> From User where country = 'India';
+
+
+Retrieve users from 'India' with age 25:
+---------------------------------------
+SQL: SELECT * FROM USER_MASTER WHERE USER_COUNTRY = 'India' AND USER_AGE = 25;
+HQL: From User where country = 'India' and age = 25;
+
+
+Retrieve specific columns (User ID, Name) based on country:
+----------------------------------------------------------
+SQL -> SELECT user_id, user_name FROM USER_MASTER WHERE USER_COUNTRY = 'India';
+HQL -> select userId, userName from User where country = 'India';
+
+
+Using @Query for Custom Queries ->>>>
+==================================
+To define custom queries in Data JPA, use the @Query annotation inside the Repository interface.
+
+Examples:
+--------
+public interface UserRepository extends CrudRepository<User, Integer> {
+
+    // HQL query: Get all users
+    @Query(value = "From User")
+    public List<User> getAllUsersHql();
+
+    // Native SQL query: Get all users
+    @Query(value = "select * from user_master", nativeQuery = true)
+    public List<User> getAllUsersSql();
+
+    // HQL query: Get users by country
+    @Query(value = "From User where country=:cname")
+    public List<User> getAllUsersByCountry(String cname);
+
+    // HQL query: Get users by country and age
+    @Query(value = "From User where country=:cname and age=:age")
+    public List<User> getAllUsersByCountryAndAge(String cname, Integer age);
+}
+
+
+Key Points to remember-> 
+=========================
+findByXXX methods are used for retrieval (SELECT) operations only.
+@Query allows you to write custom SQL or HQL queries.
+Native SQL queries are database-specific, while HQL queries are database-independent.
+Performance: Native SQL is faster, but HQL offers better maintainability across databases.
+
+
+
+
+
+{
+  "id": 1,
+  "name": "Alice Johnson",
+  "age": 22,
+  "gender": "Female",
+  "course": "Computer Science",
+  "contact": 9876543210,
+  "joinedDate": "2023-09-01T00:00:00Z"
+}
+
+
+=======================================================================================================================================================================
+
+
+==================APPLICATION.PROPERTIES==================================================
+
+spring.application.name=dataJpaProject
+
+spring.datasource.url=jdbc:mysql://localhost:3306/datajpa
+spring.datasource.username=root
+spring.datasource.password=krishna001
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql= true
+
+server.port=8081
+
+
+
+================================================ENTITY CLASSES =================================================================
+
+1) Books entity class
+ --------------------
+
+	package com.example.demo.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "books_details")
+public class Books {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "book_id")
+	private Long bookId;
+
+	@Column(name = "book_name")
+	private String name;
+
+	@Column(name = "book_price")
+	private Long price;
+
+	@Column(name = "book_author")
+	private String author;
+
+	public void setAuthor(String author) {
+		this.author = author;
+	}
+
+	public String getAuthor() {
+		return author;
+	}
+
+	public Long getBookId() {
+		return bookId;
+	}
+
+	public void setBookId(Long bookId) {
+		this.bookId = bookId;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public Long getPrice() {
+		return price;
+	}
+
+	public void setPrice(Long price) {
+		this.price = price;
+	}
+
+}
+
+
+
+2) Player entity class
+-------------------------
+
+package com.example.demo.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
+public class Players {
+	
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long playerId;
+	private String playerName;
+	private String sport;
+	private Long age;
+	public Long getPlayerId() {
+		return playerId;
+	}
+	public void setPlayerId(Long playerId) {
+		this.playerId = playerId;
+	}
+	public String getPlayerName() {
+		return playerName;
+	}
+	public void setPlayerName(String playerName) {
+		this.playerName = playerName;
+	}
+	public String getSport() {
+		return sport;
+	}
+	public void setSport(String sport) {
+		this.sport = sport;
+	}
+	public Long getAge() {
+		return age;
+	}
+	public void setAge(Long age) {
+		this.age = age;
+	}
+	
+	
+
+}
+
+
+
+====================================================================REPOSITORY CLASSES==================================================================
+
+
+1) Books repository 
+
+
+package com.example.demo.repository;
+
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+import com.example.demo.entity.Books;
+
+@Repository
+public interface BooksRepository extends CrudRepository<Books, Long>{
+	
+	//what ever the methods are available in the CRUD repo 
+	// all i can access from the BooksRepository interface 
+
+}
+
+
+
+2) Players repository 
+
+
+
+package com.example.demo.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.demo.entity.Players;
+
+
+public interface PlayersRepository extends JpaRepository<Players, Long>{
+
+}
+
+
+
+
+=======================================================================Main methode class===============================================================
+
+
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
+
+import com.example.demo.entity.Books;
+import com.example.demo.entity.Players;
+import com.example.demo.repository.BooksRepository;
+import com.example.demo.repository.PlayersRepository;
+
+@SpringBootApplication
+public class DataJpaProjectApplication {
+	public static void main(String[] args) {
+		ConfigurableApplicationContext run = SpringApplication.run(DataJpaProjectApplication.class, args);
+
+//		BooksRepository bean = run.getBean(BooksRepository.class);
+//		PlayersRepository bean2 = run.getBean(PlayersRepository.class);
+//
+//		Books b = new Books();
+//
+//		b.setName("Bahubali - 2");
+//		b.setAuthor("SS Rajamouli");
+//		b.setPrice(9999l);
+//
+//		bean.save(b);
+//		
+//		Players p = new Players();
+//		
+//		p.setAge(45l);
+//		p.setPlayerName("MS DHONI");
+//		p.setSport("cricket");
+//		
+//		bean2.save(p);
+		
+	}
+
+}
+
+
+===========================================================================BOOKS SERVICE CLASS=====================================================================
+
+
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entity.Books;
+import com.example.demo.repository.BooksRepository;
+
+@Service
+public class BooksService {
+
+	@Autowired
+	public BooksRepository booksRepository;
+	
+// methode to save the books details
+	
+	public Books saveBooksDetails(Books books) {
+		return booksRepository.save(books);
+	}
+
+}
+
+
+
+==============================================================================BOOKS CONTROLLER CLASS============================================================
+
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entity.Books;
+import com.example.demo.repository.BooksRepository;
+
+@Service
+public class BooksService {
+
+	@Autowired
+	public BooksRepository booksRepository;
+	
+// methode to save the books details
+	
+	public Books saveBooksDetails(Books books) {
+		return booksRepository.save(books);
+	}
+
+}
+
+
+
+================================================================================================================================================
+
+
+RUN THE APPLICATION AND 
+
+
+-> download the pos man and log in and in the request tab use the below url for sending the request 
+
+
+
+URL ->     http://localhost:8081/api/books
+
+
+send the data in the form of JSON :
+
+
+{
+
+    "name" : "man of steel",
+    "price" : "500",
+    "author" : "jack synder"
+    
+}
+
+click on BODY option > and select RAW option > check the JSON type selected or not in the right side and copy paste the above JSON data 
+
+and than on top right corner click on the SEND option . and check the response on the postman console
+

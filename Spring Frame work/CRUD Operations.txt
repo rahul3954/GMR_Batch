@@ -1,0 +1,484 @@
+
+
+=============================ROUGH===============================================
+
+finding the data with student id = 3;
+
+-> got some data
+
+-> update the data where = 3 with new data;
+
+
+
+
+
+If we are not passing any id ,
+It creates new record
+=================================
+
+
+ID -> Primary key   [Unique and not all]  -> It dont allow the duplicates
+
+
+
+  ID = 3  -> some data
+
+
+
+
+trying to insert the data with id = 3 
+
+
+finding the data with id = 3 , and performs updating with new data
+
+
+retrive the data from the data base:
+-------------------------------------
+
+
+-> i can retrieve only 1 record   [1 =  one data]  [1 = 5 records ]
+
+	
+    ece -> group of students available
+
+	fetch using ece = [group of records]
+
+
+select * from table where id = 1? ;
+
+
+select * from table;  // complete data
+
+
+output -> data [student dtails table [studentdetails_Entity]]
+
+ 
+->  or all the records 
+
+
+1 not ->   all records at a time
+
+
+-> 3 rd party website -> getting the random joke and quotes
+                      -> jason place holder
+
+
+
+[
+    {
+        "id": 1,
+        "name": "Alice Johnson",
+        "age": 22,
+        "gender": "Female",
+        "course": "Computer Science",
+        "contact": 9876543210,
+        "joinedDate": "2023-09-01T00:00:00.000+00:00"
+    },
+    {
+        "id": 2,
+        "name": "rakesh",
+        "age": 22,
+        "gender": "male",
+        "course": "mech",
+        "contact": 98777989,
+        "joinedDate": null
+    },
+    {
+        "id": 3,
+        "name": "rock",
+        "age": 23,
+        "gender": "male",
+        "course": "chemcial eng",
+        "contact": 9776543210,
+        "joinedDate": "2023-09-01T00:00:00.000+00:00"
+    },
+    {
+        "id": 4,
+        "name": "madhavi",
+        "age": 22,
+        "gender": "female",
+        "course": "eee",
+        "contact": 8887989,
+        "joinedDate": "2025-10-24T07:22:59.724+00:00"
+    },
+    {
+        "id": 5,
+        "name": "prakash",
+        "age": 25,
+        "gender": "male",
+        "course": "civil",
+        "contact": 78787878,
+        "joinedDate": "2025-10-24T09:11:08.577+00:00"
+    },
+    {
+        "id": 6,
+        "name": "jack",
+        "age": 23,
+        "gender": "male",
+        "course": "chemcial eng",
+        "contact": 9776543210,
+        "joinedDate": "2023-09-01T00:00:00.000+00:00"
+    },
+    {
+        "id": 7,
+        "name": "rock",
+        "age": 23,
+        "gender": "male",
+        "course": "chemcial eng",
+        "contact": 9776543210,
+        "joinedDate": "2023-09-01T00:00:00.000+00:00"
+    }
+]
+
+done with Inserting and fetching the data from the data base
+------------------------------------------------------------------
+now > delete and update
+
+=============================ROUGH===============================================
+
+
+=================
+Controller class:
+=================
+
+package com.example.demo.controllers;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.entities.StudentDetailsEntity;
+import com.example.demo.service.StudentDetailsService;
+
+@RestController
+@RequestMapping("/student")
+public class StudentController {
+
+	@Autowired
+	public StudentDetailsService studentDetailsService;
+
+	// insert the data [Hard coded data in service logic]
+	@GetMapping("/save")
+	public String saveStudentDetails() {
+		String result = studentDetailsService.saveStudentData();
+
+		return result;
+	}
+
+	// inserting data from the postman
+	@PostMapping("/insert")
+	public String saveStudentData(@RequestBody StudentDetailsEntity details) {
+
+		String result = studentDetailsService.saveStudentDetails(details);
+
+		return result;
+	}
+
+	// Fetch the student details
+	@GetMapping("/fetch/{id}")
+	public Optional<StudentDetailsEntity> getStudentdataById(@PathVariable Integer id) {
+		return studentDetailsService.getStudentDetails(id);
+	}
+
+	// FetchAll students details
+	@GetMapping("findAll")
+	public Iterable<StudentDetailsEntity> findAllStudents() {
+		return studentDetailsService.getAllStudentData();
+	}
+
+	// udpate the student data // id = null
+	@PutMapping("/update/{id}")
+	public String updateStudentData(@PathVariable Integer id, @RequestBody StudentDetailsEntity details) {
+
+		studentDetailsService.updateStudentDataById(id, details);
+
+		return "Student data is updated";
+	}
+
+	// delete the student details
+	@DeleteMapping("/delete/{id}")
+	public String deleteStudetDetails(@PathVariable Integer id) {
+
+		studentDetailsService.deleteStudentData(id);
+
+		return "Student data is deleted";
+	}
+
+}
+
+
+===================
+Service Interfacfe:
+===================
+
+
+package com.example.demo.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.example.demo.entities.StudentDetailsEntity;
+
+public interface StudentDetailsService {
+
+	// insert hardcoded data
+	public String saveStudentData();
+	
+	//insert data from the postman
+	public String saveStudentDetails(StudentDetailsEntity details);
+	
+	
+	//retrieve or fetch data from batabase
+	public Optional<StudentDetailsEntity>  getStudentDetails(Integer id);
+	
+	
+	//retrieve all studenets records
+	public Iterable<StudentDetailsEntity> getAllStudentData();
+	
+	
+	//udpate the student data using ID
+	public void updateStudentDataById(Integer id  , StudentDetailsEntity data);
+	
+	
+	//delete the student details
+	public void deleteStudentData(Integer id);
+	
+	
+}
+
+=============================
+Service Imlemented class 
+=============================
+
+
+package com.example.demo.serviceImplemenatations;
+
+import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entities.StudentDetailsEntity;
+import com.example.demo.repository.StudentRepository;
+import com.example.demo.service.StudentDetailsService;
+
+@Service
+public class StudentServiceImpl implements StudentDetailsService {
+
+	@Autowired
+	public StudentRepository studentRepository;
+
+	@Override
+	public String saveStudentData() {
+
+		StudentDetailsEntity s = new StudentDetailsEntity();
+		s.setName("prakash");
+		s.setAge(25);
+		s.setContact(78787878);
+		s.setGender("male");
+		s.setCourse("civil");
+		s.setJoinedDate(new Date());
+
+		studentRepository.save(s);
+
+		return "Data saved successfully";
+	}
+
+	@Override
+	public String saveStudentDetails(StudentDetailsEntity details) {
+
+		studentRepository.save(details);
+
+		return "data saved ";
+	}
+
+	@Override
+	public Optional<StudentDetailsEntity> getStudentDetails(Integer id) {
+
+		Optional<StudentDetailsEntity> data = studentRepository.findById(id);
+
+		return data;
+	}
+
+	@Override
+	public Iterable<StudentDetailsEntity> getAllStudentData() {
+
+		return studentRepository.findAll();// all records at a time
+
+	}
+
+	@Override
+	public void updateStudentDataById(Integer id, StudentDetailsEntity data) {
+
+		Optional<StudentDetailsEntity> existingData = studentRepository.findById(id);
+
+		if (existingData.isPresent()) {
+			StudentDetailsEntity oldData = existingData.get();
+
+			oldData.setName(data.getName());
+			oldData.setContact(data.getContact());
+			oldData.setCourse(data.getCourse());
+			oldData.setAge(data.getAge());
+
+			studentRepository.save(oldData);
+		} else {
+			throw new RuntimeException("Student detaile not availabe in db");
+		}
+
+	}
+
+	@Override
+	public void deleteStudentData(Integer id) {
+		studentRepository.deleteById(id);
+	}
+}
+
+
+=======================
+Repository Interface :
+=======================
+
+package com.example.demo.repository;
+
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+import com.example.demo.entities.StudentDetailsEntity;
+
+@Repository
+public interface StudentRepository extends CrudRepository<StudentDetailsEntity, Integer>{
+
+	
+	//bydefault all predefined method are availble here
+}
+
+
+=================
+Student Entity
+=================
+
+
+package com.example.demo.entities;
+
+import java.util.Date;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "Student_details")    // optional to give the name of the table
+public class StudentDetailsEntity {
+
+	@Id
+	@Column(name = "std_id")
+	@GeneratedValue(strategy = GenerationType.IDENTITY) // either - identity or sequence , table
+	private Integer id;
+	
+	@Column(name = "std_name")
+	private String name;
+	
+	@Column(name = "std_age")
+	private Integer age;
+	
+	@Column(name = "std_gender")
+	private String gender;
+	
+	@Column(name = "std_course")
+	private String course;
+	
+	@Column(name = "std_contact")
+	private long contact;
+	
+	@Column(name = "std_joinedDate")
+	private Date joinedDate;
+		
+}
+
+
+
+======================
+End Points of POSTMAN
+======================
+
+
+Get : http://localhost:8091/myapp/student/save
+
+Post : http://localhost:8091/myapp/student/insert   with jason data
+
+Get : http://localhost:8091/myapp/student/fetch/10
+
+Get : http://localhost:8091/myapp/student/findAll
+
+Put : http://localhost:8091/myapp/student/update/5   with jason data
+
+Delete : http://localhost:8091/myapp/student/delete/6
+
+
+
+create API to delete all the students in the table
+
+
+=======================================================================================
+
+
+
+
+
+HTTP response codes
+===================
+
+ 500 -> Internal server error
+
+ 400 -> Bad Request
+ 
+ 405 -> method not allowed
+
+
+ 200 -> ok success response
+
+[100-200]
+
+[200- 300]
+
+[300 - 400]
+
+[400 - 500 ]
+
+500 - 600
+
+
+-------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+{
+    "name" : "mobiles",
+    "price" : 7800,
+    "brand" : "moto",
+    "isStockAvailable" : true
+}
+
+
+
+
+
