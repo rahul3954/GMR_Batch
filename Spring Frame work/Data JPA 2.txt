@@ -1,0 +1,229 @@
+
+
+ways to write methods in Repository interface
+--------------------------------------------
+
+1) predefined methods  [works for both pk and non pk columns]
+2) find by methods [non primay keys columns.
+	
+	findBy + variable name from entity class
+
+ex  :  Entity variables -> name , age, gender 
+
+	     :   methods -> findByName()
+			 -> findByAge()
+			 -> findByGender()
+
+ex : So property below
+
+	hibernate.jpa.ddl-auto -> update  : can able to create or generate the queries for the above findByMethods,........
+
+
+ex : If the method name -> findByStudentName(), 
+			-> findByStudentAge(),
+			-> findByStudentDetailsByNameAndAge();
+			-> ,..............etc
+
+Note -> for the above type of queris we need to write our own customsised queries manually.
+
+
+Note : 
+------
+
+-> It is not mandatory to maintain the table columns names and entity class variables names
+
+-> But it is best practice to maintain both the names in defferent way.
+
+
+Student Entity   			Student_details
+--------------				----------------
+id 					student_id
+name					student_name
+age 					student_age
+gender 					student_gender
+,,...					,,....
+
+=================
+CUSTOM Queries
+=================
+
+-> So as a user or developer i can write 2 types of queris
+
+	1) Native queries
+	2) HQL queries [Hibernate Query language]
+
+-> Native queries is based on the direct Table attributes
+
+	[Native queries]
+	
+   Note :   The queries completely data base table dependent
+
+
+-> HQL queries is based on the Entity class variables 
+
+	[HQL queries]
+
+   Note  : these queries completely data base independent.
+
+
+---------------------------------------------------------------
+
+How to write these queries 
+
+	
+   @Query()
+   --------
+
+  1) Native query
+	
+
+   -> @Query(value = "select * from student_details" , nativeQuery=true)
+   
+   -> @NativeQuery("select * from student_details")
+
+   
+   2) HQL query
+
+    -> @Query("FROM StudentEntity")
+
+--------------------------------------------------------------------------	
+
+-> write a native and HQL for the following requirement
+
+	find the product details based on the student name
+
+native query 
+------------------	
+
+@NativeQuery("select * from product_entity where name = :abc")
+
+public Student_entity findStudentDetailsByName(@Param("abc") String name);
+
+
+-> 
+	
+HQL Query
+----------
+
+
+// HQL query [it is entity class dependent]
+
+@Query(value ="From ProductEntity where name = :name")
+
+public ProductEntity findDeatailsByProductName(@Param("name") String nme);
+
+
+Note
+
+-> Now data base dont know about the HQL query
+
+-> So before executing HQL ,It converted automatically into Native SQL qry
+
+
+Before Conversion 
+--------------------
+
+From ProductEntity where name = ?
+
+After Conversion
+--------------------
+
+     	select	pe1_0.id,
+		pe1_0.brand,
+		pe1_0.is_stock_available,
+		pe1_0.name,
+		pe1_0.price 
+	from product_entity pe1_0 
+	where pe1_0.name=?
+
+--------------------------------------------------------------------------------------------------
+
+
+DTO class  -> Data transfer Object   class
+
+
+
+
+	               No Glass	
+	Tap		---->		 Ramesh Mouth
+
+
+                       With Glass
+ 	Tap 		---->            Ramesh Mouth
+                          |
+			  |
+			  |
+			Suresh
+			Rajesh
+			Manoj,....  
+
+
+
+
+
+Std data                No DTO	
+	CONTROLLER	---->		COLLEGE TABLE
+
+
+                       with DTO
+ 	CONTROLLER	---->            COLLEGE TABLE
+                          |
+			  |
+			  |
+			Students table
+			Managemenet table
+			Admissions table		
+			Placements table
+
+
+
+Note -> 
+	
+   ENTITY ->  A Class directly mapped with Data base Table
+
+
+		@Entity ,...
+
+   DTO   ->  It is almost similar to Entity class But Not mapped with the Table
+
+
+		dont use these @Entity ,... Annotations
+
+	 -> A Helper class just to hold the data and can be used to transfer data b/w ctlr & entity
+
+
+Note :  Getter and Setter methods should maintain for both Entity and Dto classes
+
+Example:
+---------
+
+import lombok.Data;
+
+@Data 					// It provides automatic getters and setter methods
+public class ProductsDto {
+	private Integer id;
+	private String name;
+	private Long price;
+	private String brand;
+	private Boolean isStockAvailable;
+}
+
+
+--------------------------------------------------------------------------------------------------
+
+
+
+
+
+	
+
+
+	
+
+
+
+
+
+
+
+

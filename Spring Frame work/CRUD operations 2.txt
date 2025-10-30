@@ -1,0 +1,356 @@
+
+CRUD OPERATIONS 2 
+==================
+
+
+PRODUCT CONTROLLER
+=====================
+
+
+package com.example.demo.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.dto.ProductsDto;
+import com.example.demo.entities.ProductEntity;
+import com.example.demo.service.ProductService;
+
+@RestController
+@RequestMapping("/products")
+public class ProductController {
+
+	@Autowired
+	public ProductService productService;
+
+	@PostMapping("/save")
+	public String saveProductDetails(@RequestBody ProductEntity productEntity) {
+
+		productService.saveProductDetails(productEntity);
+
+		return "data saved in the database";
+	}
+
+	@PutMapping("/update/{id}")
+	public String updateProductDetails(@PathVariable Integer id, @RequestBody ProductEntity productEntity) {
+
+		productService.updateProductDeails(id, productEntity);
+
+		return "data updated in the database";
+	}
+
+	// find the product details based on the product name
+	@GetMapping("/get/{name}")
+	public ProductEntity getTheDetailsByProductName(@PathVariable String name) {
+
+		return productService.getDetailsByName(name);
+	}
+
+	// find the product details based on the product price
+	@GetMapping("/getdata/{price}")
+	public ProductEntity getTheDetailsByProductPrice(@PathVariable Long price) {
+
+		return productService.getDetailsByPrice(price);
+	}
+
+	// find the product details based on the product Name
+	@GetMapping("/getdetails/{name}")
+	public ProductEntity getTheDetailsByBrandName(@PathVariable String name) {
+
+		return productService.getDetailsByBrandName(name);
+	}
+
+	@GetMapping("/data/{brand}/{name}")
+	public List<ProductEntity> findByProductAndBrandName(@PathVariable String brand, @PathVariable String name) {
+
+		return productService.findByProductAndBrandName(brand, name);
+	}
+
+	@GetMapping("/info")
+	public ProductEntity findByProductName(@RequestParam("product") String name) {
+
+		return productService.findDetailsByProductName(name);
+	}
+
+	@PostMapping("/insert")
+	public String saveProductsInformation(@RequestBody ProductsDto productsDto) {
+
+		productService.saveProductsInformation(productsDto);
+
+		return "Data inserted into the Data base";
+	}
+
+}
+
+
+========================
+SERVICEC INTERFACE
+========================
+
+package com.example.demo.service;
+
+import java.util.List;
+
+import org.springframework.data.repository.query.Param;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.example.demo.dto.ProductsDto;
+import com.example.demo.entities.ProductEntity;
+
+public interface ProductService {
+
+	// Inserting the data in to the database
+	public void saveProductDetails(ProductEntity productEntity);
+
+	// update the product details
+	public void updateProductDeails(Integer id, ProductEntity productEntity);
+
+	// Fetch data by Name using Custom FindBy method
+	public ProductEntity getDetailsByName(String name);
+
+	// Fetch data by Price using Custom FindBy method
+	public ProductEntity getDetailsByPrice(Long price);
+
+	// Fetch data by Name using Custom method and Native Query
+	public ProductEntity getDetailsByBrandName(String name);
+
+	//Fetch data by Product and brand name using custom native query
+	public List<ProductEntity> findByProductAndBrandName(String brand, String name);
+
+	// Fetch data by Name using custom HQL query
+	public ProductEntity findDetailsByProductName(String name);
+	
+	// Insert data using DTO Class
+	public void saveProductsInformation(ProductsDto productsDto);
+}
+
+
+===============================
+SERVICE IMPLEMANTATION CLASS
+===============================
+
+
+package com.example.demo.serviceImpl;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.dto.ProductsDto;
+import com.example.demo.entities.ProductEntity;
+import com.example.demo.repository.ProductRpository;
+import com.example.demo.service.ProductService;
+
+@Service
+public class ProductServiceImpl implements ProductService {
+
+	@Autowired
+	public ProductRpository productRpository;
+
+	@Override
+	public void saveProductDetails(ProductEntity productEntity) {
+		productRpository.save(productEntity);
+	}
+
+	@Override
+	public void updateProductDeails(Integer id, ProductEntity newData) {
+
+		ProductEntity oldDbData = productRpository.findById(id).get();
+
+		// select * from table where id = 1;
+
+		oldDbData.setName(newData.getName());
+		oldDbData.setPrice(newData.getPrice());
+		oldDbData.setBrand(newData.getBrand());
+		oldDbData.setIsStockAvailable(newData.getIsStockAvailable());
+
+		productRpository.save(oldDbData);
+	}
+
+	@Override
+	public ProductEntity getDetailsByName(String name) {
+
+		return productRpository.findByName(name);
+	}
+
+	@Override
+	public ProductEntity getDetailsByPrice(Long price) {
+
+		return productRpository.findByPrice(price);
+	}
+
+	@Override
+	public ProductEntity getDetailsByBrandName(String name) {
+
+		return productRpository.findByBrandName(name);
+	}
+
+	@Override
+	public List<ProductEntity> findByProductAndBrandName(String brand, String name) {
+
+		return productRpository.findByProductAndBrandName(brand, name);
+	}
+
+	@Override
+	public ProductEntity findDetailsByProductName(String name) {
+
+		System.out.println("HQL QUERY starts exectution after conversion");
+
+		return productRpository.findDeatailsByProductName(name);
+	}
+
+	@Override
+	public void saveProductsInformation(ProductsDto productsDto) {
+
+		ProductEntity entity = new ProductEntity();
+
+		entity.setName(productsDto.getName());
+		entity.setBrand(productsDto.getBrand());
+		entity.setIsStockAvailable(productsDto.getIsStockAvailable());
+		entity.setPrice(productsDto.getPrice());
+
+		productRpository.save(entity);
+	}
+
+}
+
+
+
+===============================
+REPOSITORY INTERFACE
+===============================
+
+package com.example.demo.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.NativeQuery;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import com.example.demo.entities.ProductEntity;
+
+@Repository
+public interface ProductRpository extends CrudRepository<ProductEntity, Integer> {
+
+	// all predefind methods of crud repository to perform CRUD operations
+	// save() , saveAll(). findAll() , fin[,./////
+
+	public ProductEntity findByName(String name);
+
+	public ProductEntity findByPrice(Long price);
+
+	@NativeQuery("select * from product_entity where brand = :brand")
+	public ProductEntity findByBrandName(@Param("brand") String name);
+
+	// one more way to write Native query
+	@Query(value = "select * from product_entity where brand = :brand or name = :product", nativeQuery = true)
+	public List<ProductEntity> findByProductAndBrandName(@Param("brand") String brand, @Param("product") String name);
+
+	// HQL query [it is entity class dependent]
+	@Query(value = "From ProductEntity where name = :name")
+	public ProductEntity findDeatailsByProductName(@Param("name") String nme);
+
+}
+
+
+===============================
+DTO CLASS FOR PRODUCTS TABLE
+===============================
+
+package com.example.demo.dto;
+
+import lombok.Data;
+
+@Data			
+public class ProductsDto {
+	private Integer id;
+	private String name;
+	private Long price;
+	private String brand;
+	private Boolean isStockAvailable;
+}
+
+
+
+============================
+APPLICATION.PROPERTIES
+============================
+
+
+
+spring.application.name=ProductsCrudOperations
+
+server.port = 8092
+server.servlet.context-path=/myapp2
+
+
+spring.datasource.url=jdbc:mysql://localhost:3306/gmrcollege
+spring.datasource.username=root
+spring.datasource.password=krishna001
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql= true
+
+==============
+POM.XML
+==============
+
+-> check the following dependencies are there are not
+
+Spring starter web
+devtools
+lombok 
+mysql
+data jpa
+
+================
+URL's end points
+================
+
+-> http://localhost:8092/myapp2/products/save
+
+   {
+    "name" : "laptops",
+    "price" : 99000,
+    "brand" : "apple",
+    "isStockAvailable" : true
+   }
+
+
+-> http://localhost:8091/myapp/student/findAll
+
+
+-> http://localhost:8092/myapp2/products/update/1   with new json data
+
+-> ,,...................
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
